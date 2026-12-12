@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Uncle Snips - TikTok sign-in</title>
+<style>body{font-family:system-ui,sans-serif;background:#FFC93C;color:#111;max-width:560px;margin:40px auto;padding:0 16px}
+.box{background:#fff;border-radius:12px;padding:20px}code{display:block;word-break:break-all;background:#f3f3f3;padding:10px;border-radius:8px;margin:10px 0}
+button{background:#111;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer}</style></head>
+<body><div class="box"><h2>Uncle Snips &times; TikTok</h2><div id="out">Loading...</div></div>
+<script>
+const p=new URLSearchParams(location.search),o=document.getElementById('out');
+if(p.get('error')){o.textContent='Sign-in was cancelled or failed: '+p.get('error')+' '+(p.get('error_description')||'');}
+else if(p.get('code')){o.innerHTML='<p>Signed in. Copy this whole page address and paste it into the Terminal prompt (it is only valid for a few minutes, and nothing is stored here).</p><code id="u"></code><button id="b">Copy address</button>';
+document.getElementById('u').textContent=location.href;
+document.getElementById('b').onclick=()=>navigator.clipboard.writeText(location.href).then(()=>{document.getElementById('b').textContent='Copied'});}
+else{o.textContent='This page finishes TikTok sign-in for the Uncle Snips publisher. Nothing to do here.';}
+</script></body></html>
